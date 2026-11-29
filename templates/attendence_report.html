@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Attendance Report</h2>
+
+<table 
+    id="attendence_table" 
+    class="table table-striped table-bordered mt-4">
+
+
+        <thead 
+            class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Course</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Remarks</th>
+
+            </tr>
+        </thead>
+    <tbody>
+        {% for record in attendences %}
+
+            <tr>
+
+                <td>{{ record.attendence_id }}</td>
+                <td>{{ record.first_name }}</td>
+                <td>{{ record.last_name }}</td>
+                <td>{{ record.attendence_date }}</td>
+                <td>{{ record.attendance_status}}</td>
+                <td>{{ record.remarks }}</td>
+            
+            </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
+
+{% block scripts %}
+
+    <script>
+        $(document).ready(function () {
+            $('attendence_table').DataTable();
+        });
+
+    </script>
+
+{% endblock %}
+
+            

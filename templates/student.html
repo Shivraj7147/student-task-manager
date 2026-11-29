@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Student Details</h2>
+<!-- Student details will be displayed here -->
+<table id="studentTable" class="table table-striped table-bordered mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Gender</th>
+            <th>Mobile Number</th>
+            <th>Course Name</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+
+        <tr>
+           
+            <td>{{ student.first_name }}</td>
+            <td>{{ student.last_name }}</td>
+            <td>{{ student.gender }}</td>
+            <td>{{ student.mobile_number }}</td>
+            <td>{{ student.course_name }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+
+                <!-- Edit Button -->
+                <a 
+                    href="/edit_student/{{student.student_id}}"
+                    class="btn btn-success btn-sm">
+
+                    Edit
+                </a>
+
+                <!-- Delete Button -->
+                 <a 
+                    href="/delete_student/{{student.student_id}}"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Are you sure?')">
+
+                    Delete
+                </a>
+           
+            
+        </tr>
+       
+
+        {%endfor%}
+    </tbody>
+</table>
+
+
+{% endblock %}
+
+{% block scripts %}
+
+<!-- DataTables Initialization Script -->
+<script>
+    $(document).ready(function () {
+        $('#studentTable').DataTable();
+    });
+</script>
+
+{% endblock %}

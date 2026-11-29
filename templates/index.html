@@ -1,0 +1,83 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class=" row mt-4">
+
+    <!-- Total Students-->
+
+    <div class="col-md-3">
+
+        <div class="card text-white bg-primary">
+
+            <div class="card-body">
+
+                <h5>Total Students</h5>
+
+                <h2>{{ total_students }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Total Courses -->
+
+    <div class="col-md-3">
+
+        <div class="card text-white bg-success">
+
+            <div class="card-body">
+
+                <h5>Total Task Assignment</h5>
+
+                <h2>{{ total_assignments }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+      <!-- Tasks -->
+
+    <div class="col-md-3">
+
+        <div class="card text-white bg-warning">
+
+            <div class="card-body">
+
+                <h5>Total Tasks</h5>
+
+                <h2>{{ total_tasks }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+      <!-- Total Attendance records -->
+
+    <div class="col-md-3">
+
+        <div class="card text-white bg-danger">
+
+            <div class="card-body">
+
+                <h5>Total Attendance Records</h5>
+
+               <h2>{{ total_attendance }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

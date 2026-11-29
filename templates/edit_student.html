@@ -1,0 +1,68 @@
+{%extends "layout.html"%}
+
+{% block content %}
+<h2>Add Student</h2>
+<form method="POST">
+
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+            <label class="form-label">First Name:</label>
+            <input type="text" class="form-control" name="fname" value="{{student.first_name}}" required>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Last Name:</label>
+            <input type="text" class="form-control" name="lname" value="{{student.last_name}}" required>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <label class="form-label">Gender:</label>
+            <select class="form-control" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male"
+                        {% if student.gender == 'Male' %}
+                            selected
+                        {% endif %}>
+                       
+                        Male
+                </option>
+                
+                <option value="Female"
+                        {% if student.gender == 'Female' %}
+                            selected
+                        {% endif %}>
+                        
+                        Female
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Mobile Number:</label>
+            <input type="number" class="form-control" name="mobile"  value="{{student.mobile_number}}" required>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Course Name:</label>
+            <input type="text" class="form-control" name="course"  value="{{student.course_name}}"vrequired>
+        </div>
+    </div>
+
+   <div class="row mt-3">
+        <div class="col-md-12">
+            <label class="form-label">Email:</label>
+            <input type="email" class="form-control" name="email"  value="{{student.email}}"required>
+        </div>
+    </div>
+   
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <button type="submit" class="btn btn-primary">Update Student</button>
+        </div>
+    </div>
+</form>
+<div><div class="row mt-4"></div></div>
+{% endblock %}
